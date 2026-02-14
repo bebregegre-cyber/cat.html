@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will you be my Valentine?</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #fcfcfc;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        /* Контейнер для первой части (опрос) */
+        #quiz {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Контейнер для второй части (празднование) */
+        #celebration {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        img {
+            width: 200px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+            min-height: 40px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+            transition: gap 0.3s ease;
+            height: 100px; /* Резервируем место под рост кнопок */
+        }
+
+        #yesBtn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            white-space: nowrap;
+            z-index: 10;
+        }
+
+        #noBtn {
+            background-color: #f44336;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 18px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="quiz">
+        <img id="mainImg" src="котя влада.jpg" alt="Лова">
+        <h1 id="question">Будешь моей ГоLOVEач?</h1>
+        <div class="buttons">
+            <button id="yesBtn">Да</button>
+            <button id="noBtn">Нет</button>
+        </div>
+    </div>
+
+    <div id="celebration" class="hidden">
+        <img src="kitty-kitty-heart.gif" alt="Celebration">
+        <h1>Урааа я твоя Лена, а ты моя Головач</h1>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const quiz = document.getElementById('quiz');
+        const celebration = document.getElementById('celebration');
+        const buttonsContainer = document.querySelector('.buttons'); 
+        
+        let scale = 1;
+        let currentGap = 15; 
+        const messages = [
+            "Ты уверен?",
+            "Точно?!",
+            "соси дудку петух",
+            "67",
+            "сииикс севееен"
+        ];
+        let msgIndex = 0;
+
+        noBtn.addEventListener('click', () => {
+            if (msgIndex < messages.length) {
+                scale += 0.4;
+                yesBtn.style.transform = `scale(${scale})`;
+
+                if (currentGap < 120) {
+                    currentGap += 25; 
+                    buttonsContainer.style.gap = `${currentGap}px`;
+                }
+                
+                noBtn.innerText = messages[msgIndex];
+                msgIndex++;
+            } else {
+                noBtn.style.display = 'none';
+            }
+        });
+
+        yesBtn.addEventListener('click', () => {
+            // Прячем ВЕСЬ контейнер с миньоном и кнопками
+            quiz.classList.add('hidden');
+            // Показываем блок празднования
+            celebration.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
